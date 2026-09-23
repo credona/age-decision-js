@@ -95,7 +95,7 @@ interface ThresholdPolicy {
 interface VerifyResponse {
   request_id: string;
   correlation_id: string;
-  decision: "allow" | "deny" | string;
+  decision: "allow" | "deny" | "inconclusive";
   cred_global_score: number;
   decision_check: DecisionCheckResponse;
   spoof_check: SpoofCheckResponse;
@@ -158,7 +158,7 @@ Parses HTTP error bodies strictly: only canonical `request_id`, `correlation_id`
 ```ts
 interface DecisionCheckResponse {
   status: "passed" | "failed" | "unknown" | string;
-  decision: "allow" | "deny" | string;
+  decision: "allow" | "deny" | "inconclusive";
   reason?: string | null;
   threshold: ThresholdPolicy;
   cred_decision_score: number;
@@ -172,7 +172,7 @@ interface DecisionCheckResponse {
 ```ts
 interface SpoofCheckResponse {
   status: "passed" | "failed" | "unknown" | string;
-  decision: "allow" | "deny" | string;
+  decision: "allow" | "deny";
   reason?: string | null;
   is_real?: boolean | null;
   spoof_detected?: boolean | null;
@@ -259,7 +259,7 @@ interface ZkProofMetadataResponse {
   "public_contract": {
     "client": "AgeDecisionClient",
     "metadata_endpoint": "/version",
-    "decision_values": ["allow", "deny"],
+    "decision_values": ["allow", "deny", "inconclusive"],
     "score_field": "cred_global_score",
     "internal_estimate_exposed": false,
     "raw_decision_signal_quality_exposed": false,

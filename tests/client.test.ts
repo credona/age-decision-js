@@ -33,6 +33,69 @@ afterEach(() => {
 });
 
 describe("AgeDecisionClient", () => {
+  it("preserves an inconclusive verification response", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          request_id: "req-inconclusive",
+          correlation_id: "corr-inconclusive",
+          decision: "inconclusive",
+          cred_global_score: 0,
+          decision_check: {
+            status: "unknown",
+            decision: "inconclusive",
+            reason: "threshold_uncertain",
+            threshold: {
+              type: "minimum_age",
+              value: 18,
+              source: "default",
+              majority_country: null,
+            },
+            cred_decision_score: 0,
+          },
+          spoof_check: {
+            status: "passed",
+            decision: "allow",
+            reason: null,
+            is_real: true,
+            spoof_detected: false,
+            cred_antispoof_score: 0.99,
+          },
+          privacy: {
+            image_stored: false,
+            biometric_template_stored: false,
+            raw_image_logged: false,
+            downstream_raw_response_exposed: false,
+            retention_policy: "not_stored_by_api_gateway",
+          },
+          zk_proof: {
+            zk_ready: true,
+            proof_type: "interactive_zero_knowledge_ready",
+            proof_status: "not_generated",
+            statement: "safe public statement",
+          },
+          reason: "threshold_uncertain",
+        }),
+      }),
+    );
+
+    const client = new AgeDecisionClient({
+      baseUrl: MOCK_API_BASE_URL,
+    });
+
+    const result = await client.verify({
+      imageBase64: "fake-base64",
+    });
+
+    expect(result.decision).toBe("inconclusive");
+    expect(result.decision_check.status).toBe("unknown");
+    expect(result.decision_check.decision).toBe("inconclusive");
+    expect(result.decision_check.reason).toBe("threshold_uncertain");
+    expect(result.spoof_check.decision).toBe("allow");
+  });
+
   it("should call health endpoint", async () => {
     vi.stubGlobal(
       "fetch",

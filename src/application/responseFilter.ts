@@ -37,6 +37,14 @@ function asNullableBoolean(value: unknown): boolean | null {
 }
 
 function asPublicDecision(value: unknown): PublicDecision {
+  if (value === "allow" || value === "deny" || value === "inconclusive") {
+    return value;
+  }
+
+  return "deny";
+}
+
+function asBinaryPublicDecision(value: unknown): "allow" | "deny" {
   return value === "allow" ? "allow" : "deny";
 }
 
@@ -93,7 +101,7 @@ export function filterVerifyResponse(payload: unknown): VerifyResponse {
     },
     spoof_check: {
       status: asCheckStatus(spoofCheck.status),
-      decision: asPublicDecision(spoofCheck.decision),
+      decision: asBinaryPublicDecision(spoofCheck.decision),
       reason: asNullableString(spoofCheck.reason),
       is_real: asNullableBoolean(spoofCheck.is_real),
       spoof_detected: asNullableBoolean(spoofCheck.spoof_detected),

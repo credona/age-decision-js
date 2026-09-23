@@ -216,7 +216,7 @@ Generated view:
   "public_contract": {
     "client": "AgeDecisionClient",
     "metadata_endpoint": "/version",
-    "decision_values": ["allow", "deny"],
+    "decision_values": ["allow", "deny", "inconclusive"],
     "score_field": "cred_global_score",
     "internal_estimate_exposed": false,
     "raw_decision_signal_quality_exposed": false,

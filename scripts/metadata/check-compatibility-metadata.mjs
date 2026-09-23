@@ -33,6 +33,7 @@ assertEqual("metadata_endpoint", publicContract.metadata_endpoint, "/version");
 assertEqual("decision_values", publicContract.decision_values, [
   "allow",
   "deny",
+  "inconclusive",
 ]);
 assertEqual("score_field", publicContract.score_field, "cred_global_score");
 
