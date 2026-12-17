@@ -26,7 +26,7 @@
     "dev": "tsup src/index.ts --format esm,cjs --dts --watch",
     "test": "vitest run tests/*.test.ts tests/contract/*.test.ts tests/privacy/*.test.ts",
     "test:watch": "vitest",
-    "test:integration": "vitest run tests/integration/**/*.test.ts",
+    "test:integration": "vitest run tests/integration/",
     "pack:check": "npm pack --dry-run",
     "test:unit": "vitest run tests/*.test.ts tests/contract/*.test.ts tests/privacy/*.test.ts",
     "check:metadata": "node scripts/metadata/check-project-metadata.mjs && node scripts/metadata/check-compatibility-metadata.mjs",
