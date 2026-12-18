@@ -1,4 +1,8 @@
-import type { CheckStatus, PublicDecision } from "./constants";
+import type {
+  BinaryPublicDecision,
+  CheckStatus,
+  PublicDecision,
+} from "./constants";
 
 export interface ClientOptions {
   baseUrl: string;
@@ -97,7 +101,7 @@ export interface DecisionCheckResponse {
 
 export interface SpoofCheckResponse {
   status: CheckStatus;
-  decision: PublicDecision;
+  decision: BinaryPublicDecision;
   reason?: string | null;
   is_real?: boolean | null;
   spoof_detected?: boolean | null;

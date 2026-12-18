@@ -2,6 +2,55 @@ import { describe, expect, it } from "vitest";
 import { filterVerifyResponse } from "../src/application/responseFilter";
 
 describe("filterVerifyResponse contract enforcement", () => {
+  it("preserves inconclusive verification and age decisions", () => {
+    const result = filterVerifyResponse({
+      request_id: "req-inconclusive",
+      correlation_id: "corr-inconclusive",
+      decision: "inconclusive",
+      cred_global_score: 0,
+      decision_check: {
+        status: "unknown",
+        decision: "inconclusive",
+        reason: "threshold_uncertain",
+        threshold: {
+          type: "minimum_age",
+          value: 18,
+          source: "default",
+          majority_country: null,
+        },
+        cred_decision_score: 0,
+      },
+      spoof_check: {
+        status: "passed",
+        decision: "allow",
+        reason: null,
+        is_real: true,
+        spoof_detected: false,
+        cred_antispoof_score: 0.99,
+      },
+      privacy: {
+        image_stored: false,
+        biometric_template_stored: false,
+        raw_image_logged: false,
+        downstream_raw_response_exposed: false,
+        retention_policy: "not_stored_by_api_gateway",
+      },
+      zk_proof: {
+        zk_ready: true,
+        proof_type: "interactive_zero_knowledge_ready",
+        proof_status: "not_generated",
+        statement: "safe public statement",
+      },
+      reason: "threshold_uncertain",
+    });
+
+    expect(result.decision).toBe("inconclusive");
+    expect(result.decision_check.status).toBe("unknown");
+    expect(result.decision_check.decision).toBe("inconclusive");
+    expect(result.decision_check.reason).toBe("threshold_uncertain");
+    expect(result.spoof_check.decision).toBe("allow");
+  });
+
   it("should only expose public contract fields", () => {
     const result = filterVerifyResponse({
       request_id: "req-123",
